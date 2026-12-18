@@ -16,18 +16,12 @@ public class SDGSweden {
     private static InfDB idb;
     
    public static void main(String[] args){
-       
-       try{
-      idb =new InfDB("sdgsweden", "3306", "dbAdmin2024", "dbAdmin2024PW");
-      new InloggningsFonster().setVisible(true);
-      System.out.println("funkar");
-       }
-       
-       
-       
-       catch(InfException ettUndantagsFel)
-       {
-       System.out.println("Något blev fel");
-       }
-   }  
-   }
+   
+        try {
+            idb = new InfDB("sdgsweden", "3306", "dbAdmin2024", "dbAdmin2024PW");
+            System.out.println("funkar");
+        } catch (InfException ettUndantagsFel) {
+            System.out.println("Något blev fel");
+        }
+    }
+}
