@@ -47,9 +47,10 @@ public class InloggningsFonster extends javax.swing.JFrame {
 
         lblLosenord.setText("Lösenord");
 
-        tfEpost.setText("EVANMAMA");
+        tfEpost.setText("maria.g@example.com");
+        tfEpost.setToolTipText("");
 
-        tfLosenord.setText("HEJHEJ123");
+        tfLosenord.setText("password123");
 
         lblFelmeddelande.setForeground(new java.awt.Color(255, 0, 51));
         lblFelmeddelande.setText("Felaktigt lösenord eller Epost");
