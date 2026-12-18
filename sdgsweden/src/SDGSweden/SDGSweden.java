@@ -19,7 +19,7 @@ public class SDGSweden {
        
        try{
       idb =new InfDB("sdgsweden", "3306", "dbAdmin2024", "dbAdmin2024PW");
-      new InloggningsFonster().setVisible(true);
+      new InloggningsFonster(idb).setVisible(true);
       System.out.println("funkar");
        }
        
