@@ -12,18 +12,25 @@ import oru.inf.InfException;
  * @author Matilda
  */
 public class Meny extends javax.swing.JFrame {
-    private InfDB idb;
+     private InfDB idb;
+    private String ePost;
+    private String roll;
+    private int behorighetsniva;
     private String inloggadAnvandare;
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Meny.class.getName());
 
     /**
      * Creates new form Meny
      */
-    public Meny(InfDB idb, String inloggadAnvandare) {
-        this.idb = idb;
-        this.inloggadAnvandare = inloggadAnvandare;
+    public Meny(InfDB idb, String ePost,  String inloggadAnvandare, String roll, int behorighetsnivå) {
+       this.idb = idb;
+        //this.inloggadAnvandare = inloggadAnvandare;, om vi vill använda varabeln i någon mer metod behöver vi ha den aktiverad här
+        this.ePost = ePost;
+        this.roll = roll;
+        this.behorighetsniva = behorighetsniva;
         initComponents();
-        lblInloggadAnvandare.setText(inloggadAnvandare);
+        lblInloggadAnvandare.setText("Välkommen " + inloggadAnvandare);
+        anpassaEfterRoll(); //kommer senare i koden, fyller funktion till dropboxen
     }
 
     /**
@@ -36,30 +43,82 @@ public class Meny extends javax.swing.JFrame {
     private void initComponents() {
 
         lblInloggadAnvandare = new javax.swing.JLabel();
+        btnOppna = new javax.swing.JButton();
+        cmbVal = new javax.swing.JComboBox<>();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        lblInloggadAnvandare.setText("a");
+        btnOppna.setText("Öppna");
+
+        cmbVal.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGap(72, 72, 72)
-                .addComponent(lblInloggadAnvandare, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(233, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(btnOppna)
+                .addGap(107, 107, 107))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addGap(21, 21, 21)
+                .addComponent(lblInloggadAnvandare, javax.swing.GroupLayout.PREFERRED_SIZE, 146, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 54, Short.MAX_VALUE)
+                .addComponent(cmbVal, javax.swing.GroupLayout.PREFERRED_SIZE, 123, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(56, 56, 56))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(90, 90, 90)
-                .addComponent(lblInloggadAnvandare, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(186, Short.MAX_VALUE))
+                .addGap(80, 80, 80)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(cmbVal, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblInloggadAnvandare, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(28, 28, 28)
+                .addComponent(btnOppna)
+                .addContainerGap(145, Short.MAX_VALUE))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+private void anpassaEfterRoll() {
+
+        cmbVal.removeAllItems(); //tar bort items 1-4 som finns från start
+        cmbVal.addItem("Vad vill du göra");
+        //visar gemensamma menualternativ för handlaggare och projektchef 
+
+        if (roll.equals("admin")) {
+            laggTillAdminVal();
+        } else {
+            laggTillHandlaggarVal();
+            if (roll.equals("projektchef")) {
+                laggTillValProjektchef();
+            }
+        }
+    }
+
+private void laggTillAdminVal() {
+        cmbVal.addItem("Mina sidor");
+        cmbVal.addItem("Hantera projekt");//lägga till/ändra uppgifter i projekt
+        cmbVal.addItem("Hantera anställd"); //lägga till ny anställd och göra lösenord
+        cmbVal.addItem("Hantera avdelning");
+        cmbVal.addItem("Hantera partner");
+    }
+
+ private void laggTillHandlaggarVal() {
+        cmbVal.addItem("Mina sidor"); //se och ändra sina egna uppgifter
+        cmbVal.addItem("Min avdelning");//lista med personal på aktuell avd samt kunna söka fram info om spec handläggare på avd
+        cmbVal.addItem("Hållbarhetsmål");//lista över alla hållbarhetsmål
+        cmbVal.addItem("Projekt");//se uppgifter om alla projekt personen har ink partners samt kunna söka på projekt efter datum för aktuell avd
+        
+        
+
+    }
+ 
+  private void laggTillValProjektchef() {
+        cmbVal.addItem("Hantera mina projekt");//hantera projekt personen är ansvarig för
+        cmbVal.addItem("Statistik");//Statistik för kostnad, eller ska det finnas under projekt?
+    }
 
     /**
      * @param args the command line arguments
@@ -87,6 +146,8 @@ public class Meny extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnOppna;
+    private javax.swing.JComboBox<String> cmbVal;
     private javax.swing.JLabel lblInloggadAnvandare;
     // End of variables declaration//GEN-END:variables
 }

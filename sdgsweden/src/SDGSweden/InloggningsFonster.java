@@ -6,6 +6,7 @@ package SDGSweden;
 
 import oru.inf.InfDB;
 import oru.inf.InfException;
+import java.util.HashMap;
 /**
  *
  * @author mac
@@ -20,7 +21,7 @@ public class InloggningsFonster extends javax.swing.JFrame {
      * Creates new form InloggningsFonster
      */
     public InloggningsFonster(InfDB idb) {
-        this.idb = idb;
+          this.idb = idb;
         initComponents();
         lblFelmeddelande.setVisible(false);
     }
@@ -103,23 +104,49 @@ public class InloggningsFonster extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnLoggaInActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLoggaInActionPerformed
-        String ePost = tfEpost.getText();
+ String ePost = tfEpost.getText();
         String losen = tfLosenord.getText();
-        
-        try {
-            String sqlFraga = "SELECT losenord FROM anstalld WHERE epost = '" + ePost + "'";
+
+        try { //SQL fråga som tar fram aid, epost och förnamn, sen med underfråga så tar den fram
+            //behörighetsnivå 1 eller 2 (IFNULL ger 0 när ingen adminrad finns)
+            //räkna allt från projekt för att se hur många projekt en anställd är chef för
+            //och sen att epost är variabeln ePost och lösenord är variabeln losen
+            //eftersom att vi behöver få fram flera parametrar så blir det en HashMap och fetchRow
+            String sqlFraga = "SELECT aid, epost,fornamn, "
+                    + "IFNULL((SELECT behorighetsniva FROM admin WHERE admin.aid = anstalld.aid), 0) AS behorighetsniva, "
+                    + "(SELECT COUNT(*) FROM projekt WHERE projekt.projektchef = anstalld.aid) AS antalProjekt "
+                    + "FROM anstalld "
+                    + "WHERE epost = '" + ePost + "' AND losenord = '" + losen + "'";
             System.out.println(sqlFraga);
-            String dbLosen = idb.fetchSingle(sqlFraga);
-            if (losen.equals(dbLosen)) {
-                new Meny (idb, ePost).setVisible(true);
+            HashMap<String, String> rad = idb.fetchRow(sqlFraga);
+            //String dbLosen = idb.fetchSingle(sqlFraga); det här hade jag först innan jag gjorde om SQLfrågan
+            //if (losen.equals(dbLosen)) {
+            if (rad == null || rad.isEmpty()) {
+                //om det inte hittas en rad är epost eller lösen fel och då ska felmeddelandet visas
+                lblFelmeddelande.setVisible(true);
+            } else { //gjorde lokala variabler som gör om behörighetsnivå till int och antalProjekt till int
+                //så att det ska gå att hålla koll på antal
+                //om admin har en behörighetgrad 1 eller 2 så är det mer än 0 och då är det en admin
+                //är antalProjekt mer än 0 alltså att någon ansvarar för 1 eller fler projekt så är det en projektchef
+                //en handläggare kommer alltid att få siffran 0 eftersom den inte har behörighetsnivå eller ansvarar för projekt.
+                int behorighetsniva = Integer.parseInt(rad.get("behorighetsniva"));
+                int antalProjekt = Integer.parseInt(rad.get("antalProjekt"));
+                String roll;
+                String inloggadAnvandare = rad.get("fornamn");
+                if (behorighetsniva > 0) {
+                    roll = "admin";
+                } else if (antalProjekt > 0) {
+                    roll = "projektchef";
+                } else {
+                    roll = "handlaggare";
+                }
+
+                new Meny(idb, ePost,inloggadAnvandare, roll, behorighetsniva).setVisible(true);
                 this.setVisible(false);
             }
-            else {
-            lblFelmeddelande.setVisible(true);
-            }
-        }
-        catch (InfException ex) {
-        System.out.println(ex.getMessage());
+
+        } catch (InfException ex) {
+            System.out.println(ex.getMessage());
         }
     }//GEN-LAST:event_btnLoggaInActionPerformed
 
