@@ -49,7 +49,7 @@ public class MinaUppgifter extends javax.swing.JFrame {
         jbtnRedigera = new javax.swing.JButton();
         jbtnSpara = new javax.swing.JButton();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
         jtxtEpost.setEditable(false);
 

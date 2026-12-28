@@ -99,7 +99,7 @@ public class Meny extends javax.swing.JFrame {
 
      //kontrollerar om användaren har valt ett alternativ
 
-     if(valAlternativ==null){
+     if(valAlternativ==null || valAlternativ.equals("Vad vill du göra")){
 
        //avbryter metoden om inget alternativ har valts
 
@@ -111,6 +111,10 @@ public class Meny extends javax.swing.JFrame {
        if(valAlternativ.equals("Mina uppgifter"))
        {
            new MinaUppgifter(idb,aid).setVisible(true);   
+       }
+       else if (valAlternativ.equals("Min avdelning"))
+       {
+           new MinAvdelning(idb,aid).setVisible(true);
        }
     }//GEN-LAST:event_btnOppnaActionPerformed
 private void anpassaEfterRoll() {
