@@ -59,6 +59,9 @@
       <Properties>
         <Property name="text" type="java.lang.String" value="&#xd6;ppna"/>
       </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnOppnaActionPerformed"/>
+      </Events>
     </Component>
     <Component class="javax.swing.JComboBox" name="cmbVal">
       <Properties>

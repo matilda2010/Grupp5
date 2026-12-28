@@ -48,10 +48,10 @@ public class InloggningsFonster extends javax.swing.JFrame {
 
         lblLosenord.setText("Lösenord");
 
-        tfEpost.setText("maria.g@example.com");
+        tfEpost.setText("ahmed.khan@example.com");
         tfEpost.setToolTipText("");
 
-        tfLosenord.setText("password123");
+        tfLosenord.setText("password789");
 
         lblFelmeddelande.setForeground(new java.awt.Color(255, 0, 51));
         lblFelmeddelande.setText("Felaktigt lösenord eller Epost");
@@ -129,6 +129,7 @@ public class InloggningsFonster extends javax.swing.JFrame {
                 //om admin har en behörighetgrad 1 eller 2 så är det mer än 0 och då är det en admin
                 //är antalProjekt mer än 0 alltså att någon ansvarar för 1 eller fler projekt så är det en projektchef
                 //en handläggare kommer alltid att få siffran 0 eftersom den inte har behörighetsnivå eller ansvarar för projekt.
+                int aid = Integer.parseInt(rad.get("aid"));
                 int behorighetsniva = Integer.parseInt(rad.get("behorighetsniva"));
                 int antalProjekt = Integer.parseInt(rad.get("antalProjekt"));
                 String roll;
@@ -141,7 +142,7 @@ public class InloggningsFonster extends javax.swing.JFrame {
                     roll = "handlaggare";
                 }
 
-                new Meny(idb, ePost,inloggadAnvandare, roll, behorighetsniva).setVisible(true);
+                new Meny(idb,aid,inloggadAnvandare, roll, behorighetsniva).setVisible(true);
                 this.setVisible(false);
             }
 

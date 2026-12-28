@@ -6,6 +6,7 @@ package SDGSweden;
 
 import oru.inf.InfDB;
 import oru.inf.InfException;
+import javax.swing.JOptionPane;
 
 /**
  *
@@ -13,7 +14,7 @@ import oru.inf.InfException;
  */
 public class Meny extends javax.swing.JFrame {
      private InfDB idb;
-    private String ePost;
+    private int aid;
     private String roll;
     private int behorighetsniva;
     private String inloggadAnvandare;
@@ -22,10 +23,10 @@ public class Meny extends javax.swing.JFrame {
     /**
      * Creates new form Meny
      */
-    public Meny(InfDB idb, String ePost,  String inloggadAnvandare, String roll, int behorighetsnivå) {
+    public Meny(InfDB idb, int aid,  String inloggadAnvandare, String roll, int behorighetsnivå) {
        this.idb = idb;
         //this.inloggadAnvandare = inloggadAnvandare;, om vi vill använda varabeln i någon mer metod behöver vi ha den aktiverad här
-        this.ePost = ePost;
+        this.aid = aid;
         this.roll = roll;
         this.behorighetsniva = behorighetsniva;
         initComponents();
@@ -49,6 +50,7 @@ public class Meny extends javax.swing.JFrame {
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
         btnOppna.setText("Öppna");
+        btnOppna.addActionListener(this::btnOppnaActionPerformed);
 
         cmbVal.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
@@ -81,6 +83,36 @@ public class Meny extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnOppnaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnOppnaActionPerformed
+ // Hämtar det valda alternativet från komboboxen
+
+    //kontrollerar vilket alternativ användaren har valt
+
+    //öppnar rätt fönster beroande på användarens val
+
+     Object valAlternativ= cmbVal.getSelectedItem();
+
+     // testar att rätt alternativ hämtas
+
+     System.out.println(valAlternativ);
+
+     //kontrollerar om användaren har valt ett alternativ
+
+     if(valAlternativ==null){
+
+       //avbryter metoden om inget alternativ har valts
+
+     JOptionPane.showMessageDialog(this,"Välj ett alternativ först");
+
+     return;
+
+     }
+       if(valAlternativ.equals("Mina uppgifter"))
+       {
+           new MinaUppgifter(idb,aid).setVisible(true);   
+       }
+    }//GEN-LAST:event_btnOppnaActionPerformed
 private void anpassaEfterRoll() {
 
         cmbVal.removeAllItems(); //tar bort items 1-4 som finns från start
@@ -106,7 +138,7 @@ private void laggTillAdminVal() {
     }
 
  private void laggTillHandlaggarVal() {
-        cmbVal.addItem("Mina sidor"); //se och ändra sina egna uppgifter
+        cmbVal.addItem("Mina uppgifter"); //se och ändra sina egna uppgifter
         cmbVal.addItem("Min avdelning");//lista med personal på aktuell avd samt kunna söka fram info om spec handläggare på avd
         cmbVal.addItem("Hållbarhetsmål");//lista över alla hållbarhetsmål
         cmbVal.addItem("Projekt");//se uppgifter om alla projekt personen har ink partners samt kunna söka på projekt efter datum för aktuell avd
