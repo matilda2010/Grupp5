@@ -46,5 +46,33 @@ public class Validering {
     // return resultat; 
   // }
 //}
-  
+ 
+//public static boolean arDatumKorrekt(JTextField rutaAttKolla) {
+
+   // boolean resultat = true;
+
+    //try {
+        //LocalDate.parse(rutaAttKolla.getText());
+    //} catch (DateTimeParseException e) {
+       // JOptionPane.showMessageDialog(null, "Ange ett giltigt datum enligt formatet ÅÅÅÅ-MM-DD");
+        //resultat = false;
+        //rutaAttKolla.requestFocus();
+    //}
+
+    //return resultat;
+//}
+   
+   //public static boolean startDatumForeSlutDatum(JTextField startDatum, JTextField slutDatum) {
+
+   // LocalDate start = LocalDate.parse(startDatum.getText());
+    //LocalDate slut = LocalDate.parse(slutDatum.getText());
+
+    //if (start.isAfter(slut)) {
+        //JOptionPane.showMessageDialog(null, "Startdatum kan inte vara efter slutdatum");
+        //startDatum.requestFocus();
+        //return false;
+    //}
+
+    //return true;
+//}
 
