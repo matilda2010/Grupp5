@@ -116,6 +116,10 @@ public class Meny extends javax.swing.JFrame {
        {
            new MinAvdelning(idb,aid).setVisible(true);
        }
+        else if (valAlternativ.equals("Statistik"))
+       {
+           new Statistik (idb,aid).setVisible(true);
+       }
     }//GEN-LAST:event_btnOppnaActionPerformed
 private void anpassaEfterRoll() {
 
