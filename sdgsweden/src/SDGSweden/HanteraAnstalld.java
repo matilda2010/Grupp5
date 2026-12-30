@@ -5,20 +5,22 @@
 package SDGSweden;
 import oru.inf.InfDB;
 import oru.inf.InfException;
-
+import java.util.regex.Pattern;
 import java.util.ArrayList;
 import java.util.HashMap;
-
+import javax.swing.RowFilter;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
+import javax.swing.table.TableRowSorter;
 /**
  *
  * @author evang
  */
 public class HanteraAnstalld extends javax.swing.JFrame {
+    private javax.swing.table.TableRowSorter<javax.swing.table.DefaultTableModel>sorter;
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(HanteraAnstalld.class.getName());
     private InfDB idb;
     private int aid;
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(HanteraAnstalld.class.getName());
 
     /**
      * Creates new form HanteraAnstalld
@@ -27,7 +29,69 @@ public class HanteraAnstalld extends javax.swing.JFrame {
         initComponents();
         this.aid=aid;
         this.idb=idb;
+        initTabellData(); //anropar metoderna för att dem ska användas när man initierar konstruktorn
+        initSokFilter(); //samma gäller denna .
     }
+ //egna metoder för att hjälpa keyrelease metoden filtrera i sökfältet. 
+    
+    private void initTabellData() {
+    DefaultTableModel model = (DefaultTableModel) tblAnstallda.getModel();
+    model.setRowCount(0);
+
+    try {
+        ArrayList<HashMap<String, String>> rader =
+                idb.fetchRows("SELECT aid, fornamn FROM anstalld ORDER BY aid");
+
+        if (rader == null) {
+            return;
+        }
+
+        for (HashMap<String, String> rad : rader) {
+            int id = Integer.parseInt(rad.get("aid"));
+            String fornamn = rad.get("fornamn");
+            String behorighet = hamtaBehorighet(id);
+            model.addRow(new Object[]{id, fornamn, behorighet});
+        }
+    } catch (InfException ex) {
+        JOptionPane.showMessageDialog(this, "Kunde inte hämta anställda från databasen.");
+    }
+}
+
+private String hamtaBehorighet(int aid) throws InfException {
+    String adminId = idb.fetchSingle("SELECT aid FROM admin WHERE aid = " + aid);
+    if (adminId != null) {
+        return "Admin";
+    }
+
+    String handlaggareId = idb.fetchSingle("SELECT aid FROM handlaggare WHERE aid = " + aid);
+    if (handlaggareId != null) {
+        return "Handläggare";
+    }
+
+    return "Anställd";
+}
+    
+    
+    private void initSokFilter()
+    {
+        DefaultTableModel model=(DefaultTableModel)tblAnstallda.getModel();
+        sorter=new TableRowSorter<>(model);
+        tblAnstallda.setRowSorter(sorter);
+    } 
+
+private void filtreraTabell()
+{
+    if(sorter==null){
+        return;
+    }
+    String sokText=txtSok.getText().trim();
+    if(sokText.isEmpty()){
+        sorter.setRowFilter(null);
+    }
+    else{
+        sorter.setRowFilter(RowFilter.regexFilter("(?i)" + Pattern.quote(sokText)));
+    }
+  } 
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -119,7 +183,8 @@ public class HanteraAnstalld extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void txtSokKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtSokKeyReleased
-        // TODO add your handling code here:
+        //Anropar enbart metoden ovan
+        filtreraTabell();
     }//GEN-LAST:event_txtSokKeyReleased
 
     /**
