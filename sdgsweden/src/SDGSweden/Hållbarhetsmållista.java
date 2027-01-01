@@ -93,17 +93,24 @@ public class Hållbarhetsmållista extends javax.swing.JFrame {
             Class[] types = new Class [] {
                 java.lang.Integer.class, java.lang.String.class, java.lang.String.class, java.lang.String.class
             };
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false
+            };
 
             public Class getColumnClass(int columnIndex) {
                 return types [columnIndex];
             }
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
         });
         jScrollPane1.setViewportView(tblHallbarhetsmal);
         if (tblHallbarhetsmal.getColumnModel().getColumnCount() > 0) {
-            tblHallbarhetsmal.getColumnModel().getColumn(0).setPreferredWidth(200);
-            tblHallbarhetsmal.getColumnModel().getColumn(1).setPreferredWidth(300);
-            tblHallbarhetsmal.getColumnModel().getColumn(2).setPreferredWidth(1500);
-            tblHallbarhetsmal.getColumnModel().getColumn(3).setPreferredWidth(100);
+            tblHallbarhetsmal.getColumnModel().getColumn(0).setPreferredWidth(65);
+            tblHallbarhetsmal.getColumnModel().getColumn(1).setPreferredWidth(220);
+            tblHallbarhetsmal.getColumnModel().getColumn(2).setPreferredWidth(850);
+            tblHallbarhetsmal.getColumnModel().getColumn(3).setPreferredWidth(60);
         }
 
         lblHallbarhetsmal.setText("Lista över alla hållbarhetsmål");
@@ -115,7 +122,7 @@ public class Hållbarhetsmållista extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addComponent(lblHallbarhetsmal)
                 .addGap(0, 0, Short.MAX_VALUE))
-            .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 906, Short.MAX_VALUE)
+            .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 1266, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
