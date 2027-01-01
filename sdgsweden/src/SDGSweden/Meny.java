@@ -124,6 +124,10 @@ public class Meny extends javax.swing.JFrame {
         {
             new HanteraAnstalld(idb,aid).setVisible(true);
         }
+        //öppna lista över alla hållbarhetslista
+        else if (valAlternativ.equals("Hållbarhetsmål")) {
+            new Hållbarhetsmållista(idb).setVisible(true);
+        }
     }//GEN-LAST:event_btnOppnaActionPerformed
 private void anpassaEfterRoll() {
 
